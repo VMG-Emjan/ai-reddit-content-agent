@@ -1,5 +1,7 @@
 # Reddit Gaming Content Agent
 
+> 🇹🇷 **Türkçe sürüm:** Bu projenin Türkçe belgeli hâli [Releases → Türkçe sürüm](https://github.com/VMG-Emjan/ai-reddit-content-agent/releases/tag/turkce) altında. *(A Turkish-language edition is available under Releases.)*
+
 A Markdown-defined Claude Code agent that researches Reddit gaming communities and drafts posts, replies and outreach messages. Nothing is published without the user's explicit approval.
 
 <!-- TODO: add demo GIF here -->
