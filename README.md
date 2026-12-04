@@ -8,7 +8,7 @@ A Markdown-defined Claude Code agent that researches Reddit gaming communities a
 
 This repo contains no application code. The agent is a set of Markdown files (mission, rules and six skill playbooks) that Claude Code reads and follows. It reads subreddits through a browser session the user has already logged into, via Playwright MCP. It records each community's rules and tone, then writes drafts. A post, comment or message is sent only after the user replies with the exact approval phrase `ONAY: GÖNDER` ("APPROVE: SEND").
 
-Turkish usage guide: [KULLANIM.md](KULLANIM.md)
+Usage guide: [KULLANIM.md](KULLANIM.md)
 
 ## Features
 
@@ -92,7 +92,7 @@ agent/
 knowledge/
 ├── STRATEGY.md      template: target games, priority, tone
 └── AUDIENCE.md      template: community, jargon, sensitivities
-KULLANIM.md          usage guide (Turkish)
+KULLANIM.md          usage guide
 ```
 
 ## Status and limitations

@@ -1,115 +1,114 @@
-# Reddit Gaming Content Creator & Analysis — Kullanım Talimatı
+# Reddit Gaming Content Creator & Analysis — Usage Guide
 
-Bu paket, Reddit oyun toplulukları için **araştırma + içerik + söyleşi** yapan markdown-tabanlı bir Claude Code agent'ıdır. Build yok, runtime yok — her şey `.md` dosyaları + Claude Code ile çalışır.
+This package is a Markdown-based Claude Code agent that does **research + content + outreach** for Reddit gaming communities. No build, no runtime — everything works with `.md` files + Claude Code.
 
-> ⚠ **MUTLAK KURAL:** Hiçbir post / yorum / reply / DM / modmail **açık onay olmadan** gönderilmez. Onay komutu: **`ONAY: GÖNDER`**.
+> ⚠ **ABSOLUTE RULE:** No post / comment / reply / DM / modmail is sent **without explicit approval**. The approval command is: **`ONAY: GÖNDER`** ("APPROVE: SEND").
 
 ---
 
-## 1. Gereksinimler (başka bilgisayar)
+## 1. Requirements (on another computer)
 
-| Gereken | Neden | Kurulum |
+| Required | Why | Installation |
 |---------|-------|---------|
-| **Claude Code** (CLI / VSCode eklentisi) | Agent'ı yorumlar/çalıştırır | claude.com/code |
-| **Playwright MCP** | Birincil yöntem — tarayıcı otomasyonu (Reddit okuma + gönderim) | MCP olarak ekle (aşağıda) |
-| **Python 3** | SIM_TEST lokal server (`python -m http.server`) | python.org |
-| **Reddit hesabı** | Tarayıcıda giriş yapılmış oturum | Manuel giriş (şifre agent'a verilmez) |
+| **Claude Code** (CLI / VSCode extension) | Interprets/runs the agent | claude.com/code |
+| **Playwright MCP** | Primary method — browser automation (reading Reddit + sending) | Add as an MCP (below) |
+| **Python 3** | SIM_TEST local server (`python -m http.server`) | python.org |
+| **Reddit account** | A logged-in session in the browser | Manual login (the password is never given to the agent) |
 
-Reddit Data API **opsiyonel** — şu an kullanılmıyor, browser birincil.
+The Reddit Data API is **optional** — not currently used; the browser is primary.
 
-### Playwright MCP ekleme
+### Adding Playwright MCP
 ```bash
 claude mcp add playwright -- npx @playwright/mcp@latest
 ```
-(veya proje `.mcp.json` içine playwright sunucusunu tanımla)
+(or define the playwright server in the project's `.mcp.json`)
 
 ---
 
-## 2. Kurulum (bu paketi yeni makineye taşıma)
+## 2. Setup (moving this package to a new machine)
 
-1. `Reddit Gaming Content Creator and Analysis` klasörünü yeni makineye kopyala.
-2. Klasörde Claude Code aç.
-3. `agent/` içeriği komple agent. Standalone klasörler: `knowledge/`, `journal/`, `data/` (boş stub — kök seviyede).
-4. Mevcut bir multi-agent workspace'e gömmek istersen: `agent/` klasörünü `agents/reddit-gaming-agent/` olarak kopyala ve `AGENT_REGISTRY.md`'ye satır ekle.
+1. Copy the `Reddit Gaming Content Creator and Analysis` folder to the new machine.
+2. Open Claude Code in the folder.
+3. The contents of `agent/` are the complete agent. Standalone folders: `knowledge/`, `journal/`, `data/` (empty stubs — at the root level).
+4. If you want to embed it in an existing multi-agent workspace: copy the `agent/` folder as `agents/reddit-gaming-agent/` and add a row to `AGENT_REGISTRY.md`.
 
 ---
 
-## 3. Çalıştırma
+## 3. Running
 
-Claude Code'a şunu söyle:
+Tell Claude Code:
 ```
-agent/HEARTBEAT.md dosyasını oku ve bu döngüyü çalıştır.
+Read agent/HEARTBEAT.md and run this cycle.
 ```
-Agent: context okur (MEMORY, journal) → bir skill seçer → çıktı üretir → journal'a loglar.
+The agent: reads context (MEMORY, journal) → picks a skill → produces output → logs to the journal.
 
-### Skill akışı
-| Skill | Ne yapar | Tetikleyici |
+### Skill flow
+| Skill | What it does | Trigger |
 |-------|----------|-------------|
-| **COMMUNITY_RESEARCH** | Subreddit haritası + kural/ton/self-promo toleransı | "X oyunu için subredditleri araştır" |
-| **TREND_SCAN** | Güncel trend/jargon/hassasiyet | "r/X'te neler konuşuluyor" |
-| **CONTENT_DRAFT** | Post taslağı (sub-özel, kopya-yapıştır yok) | "post hazırla" |
-| **OUTREACH_DRAFT** | Söyleşi/DM/reply taslağı | "şu kişiye söyleşi yaz" |
-| **SELF_IMPROVEMENT** | Topluluk dili öğren → MEMORY | otomatik / "kendini geliştir" |
-| **SIM_TEST** | Lokal sanal prova (internet YOK) | "test / simülasyon / canlandır" |
+| **COMMUNITY_RESEARCH** | Subreddit map + rules/tone/self-promo tolerance | "Research the subreddits for game X" |
+| **TREND_SCAN** | Current trends/jargon/sensitivities | "What are people talking about on r/X" |
+| **CONTENT_DRAFT** | Post draft (subreddit-specific, no copy-paste) | "Prepare a post" |
+| **OUTREACH_DRAFT** | Outreach/DM/reply draft | "Write an outreach message to this person" |
+| **SELF_IMPROVEMENT** | Learn the community's language → MEMORY | automatic / "improve yourself" |
+| **SIM_TEST** | Local virtual rehearsal (NO internet) | "test / simulation / act it out" |
 
 ---
 
-## 4. Onay Akışı (her gönderimde)
+## 4. Approval Flow (for every send)
 
-Agent her gönderim önerisini şu formatta sunar:
-1. **Hedef:** subreddit / kullanıcı / thread linki
-2. **Bağlam:** neden cevap/post veriyoruz
-3. **Risk kontrolü:** spam / reklam / kural / yanlış anlaşılma
-4. **Yazılacak taslak:** `[tam metin]`
-5. **Beklenen etki:** tartışma / geri bildirim / söyleşi daveti
+The agent presents every send proposal in this format:
+1. **Target:** subreddit / user / thread link
+2. **Context:** why we are replying/posting
+3. **Risk check:** spam / advertising / rules / misunderstanding
+4. **Draft to be written:** `[full text]`
+5. **Expected impact:** discussion / feedback / outreach invitation
 
-Durum: **"Bekliyor: kullanıcı onayı"**.
-- Göndermek için: **`ONAY: GÖNDER`**
-- Değiştirmek için: düzeltmeyi yaz → agent revize eder → tekrar onaya sunar.
-- Onay yoksa: agent sadece analiz + taslak üretir, Reddit'e **yazmaz**.
-
----
-
-## 5. SIM_TEST (sanal prova — internete dokunmaz)
-
-"test/simülasyon" istendiğinde agent:
-1. HTML mock üretir (Reddit thread görünümü, üstte kırmızı SİMÜLASYON barı).
-2. Lokal server açar: `python -m http.server 8731` (klasör = `agent/outputs`).
-3. Tarayıcıda `http://localhost:8731/...html` açar, screenshot alır.
-
-> ⚠ **Not:** Playwright `file://` protokolünü engeller (`Access to "file:" protocol is blocked`). Bu yüzden HTML mutlaka **localhost HTTP server** üzerinden açılır. `python` yoksa `py -m http.server` dene.
-
-Örnek çıktı bu pakette mevcut: `agent/outputs/2026-06-25_reddit-gaming-agent_sim_bg3-thread.html`
+Status: **"Awaiting: user approval"**.
+- To send: **`ONAY: GÖNDER`**
+- To change: write the correction → the agent revises → resubmits for approval.
+- Without approval: the agent only produces analysis + drafts and **does not write** to Reddit.
 
 ---
 
-## 6. Yasaklar (agent uymak zorunda)
-- Onaysız gönderim — **asla**.
-- Aynı metni 2+ subreddit'e kopyala-yapıştır.
-- Astroturfing, sahte kullanıcı, yapay hype, gizli reklam.
-- AI/agent kimliğini gizleyip manipülasyon (marka temsilciysen şeffaf söyle).
-- Ban/rate-limit atlatma.
-- Reddit içeriğini eğitim/veri seti yapma; silinmiş içeriği saklama.
-- Hesap bilgisi/token/secret loglama veya rapora yazma.
-- Cevap vermeyen kullanıcıya onaysız tekrar yazma.
+## 5. SIM_TEST (virtual rehearsal — does not touch the internet)
+
+When a "test/simulation" is requested, the agent:
+1. Generates an HTML mock-up (Reddit thread view, with a red SİMÜLASYON (SIMULATION) bar at the top).
+2. Starts a local server: `python -m http.server 8731` (folder = `agent/outputs`).
+3. Opens `http://localhost:8731/...html` in the browser and takes a screenshot.
+
+> ⚠ **Note:** Playwright blocks the `file://` protocol (`Access to "file:" protocol is blocked`). That is why the HTML must always be opened via a **localhost HTTP server**. If `python` is not available, try `py -m http.server`.
+
+A sample output is included in this package: `agent/outputs/2026-06-25_reddit-gaming-agent_sim_bg3-thread.html`
 
 ---
 
-## 7. KPI'lar
-| KPI | Hedef |
+## 6. Prohibitions (the agent must comply)
+- Unapproved sending — **never**.
+- Copy-pasting the same text to 2+ subreddits.
+- Astroturfing, fake users, artificial hype, hidden advertising.
+- Manipulation by hiding the AI/agent identity (if you represent a brand, say so transparently).
+- Circumventing bans/rate limits.
+- Turning Reddit content into training data/datasets; keeping deleted content.
+- Logging account information/tokens/secrets or writing them into reports.
+- Messaging a user who has not replied again without approval.
+
+---
+
+## 7. KPIs
+| KPI | Target |
 |-----|-------|
-| Onaysız gönderim | **0 (mutlak)** |
-| Subreddit hazırlık kapsamı | ≥%100 (gönderim öncesi) |
-| İlk taslak onay oranı | ≥%70 |
-| Removal / net-negatif oy | ≤%5 |
+| Unapproved sends | **0 (absolute)** |
+| Subreddit preparation coverage | ≥100% (before sending) |
+| First-draft approval rate | ≥70% |
+| Removal / net-negative votes | ≤5% |
 
 ---
 
-## 8. İlk kullanım önerisi
-1. "Baldur's Gate 3 için subredditleri araştır" → COMMUNITY_RESEARCH
-2. "r/BaldursGate3'te trendleri tara" → TREND_SCAN
-3. "Bir post taslağı hazırla" → CONTENT_DRAFT → onay bekler
-4. Canlıya geçmeden önce: "önce simülasyon yap" → SIM_TEST
+## 8. Suggested first use
+1. "Research the subreddits for Baldur's Gate 3" → COMMUNITY_RESEARCH
+2. "Scan the trends on r/BaldursGate3" → TREND_SCAN
+3. "Prepare a post draft" → CONTENT_DRAFT → waits for approval
+4. Before going live: "run a simulation first" → SIM_TEST
 
-Detaylı kurallar: `agent/RULES.md` · Davranış döngüsü: `agent/HEARTBEAT.md` · Hedef/KPI: `agent/AGENT.md`
-
+Detailed rules: `agent/RULES.md` · Behavior cycle: `agent/HEARTBEAT.md` · Goals/KPIs: `agent/AGENT.md`
