@@ -1,10 +1,10 @@
-# Audience (doldur)
+# Audience (fill in)
 
-Dışa dönük içerik üretirken agent bunu okur.
+The agent reads this when producing outward-facing content.
 
-- **Topluluk:** hangi subreddit'ler / oyuncu tipi
-- **Dil & jargon:** (COMMUNITY_RESEARCH / TREND_SCAN ile zamanla dolar)
-- **Hassasiyetler:** sevdiği/sevmediği konu, ton
-- **Self-promo toleransı:** subreddit başına
+- **Community:** which subreddits / player type
+- **Language & jargon:** (fills up over time through COMMUNITY_RESEARCH / TREND_SCAN)
+- **Sensitivities:** topics and tone it likes/dislikes
+- **Self-promo tolerance:** per subreddit
 
-> Bu dosya statik referans. Agent doğrudan düzenlemez — değişiklik önerisini journal'a yazar.
+> This file is a static reference. The agent does not edit it directly — it writes change proposals to the journal.

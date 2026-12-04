@@ -1,10 +1,10 @@
-# Strategy (doldur)
+# Strategy (fill in)
 
-Agent her cycle başında bunu okur. Doldur:
+The agent reads this at the start of every cycle. Fill in:
 
-- **Hedef oyun(lar):** (örn. Baldur's Gate 3)
-- **Öncelik:** araştırma mı / içerik mi / söyleşi mi?
-- **Yasak:** (varsa subreddit/konu sınırları)
-- **Ton:** marka temsilci mi, bağımsız oyuncu mu? (şeffaflık için)
+- **Target game(s):** (e.g. Baldur's Gate 3)
+- **Priority:** research / content / interviews?
+- **Off-limits:** (subreddit/topic limits, if any)
+- **Tone:** brand representative or independent player? (for transparency)
 
-> Boşsa agent araştırma (COMMUNITY_RESEARCH) varsayılanına döner.
+> If empty, the agent falls back to the research (COMMUNITY_RESEARCH) default.
