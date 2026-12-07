@@ -1,106 +1,103 @@
+<div align="center">
+
+<img src="docs/assets/logo.svg" alt="Reddit Gaming Content Agent logo" width="120">
+
 # Reddit Gaming Content Agent
 
-> 🇹🇷 **Türkçe sürüm:** Bu projenin Türkçe belgeli hâli [Releases → Türkçe sürüm](https://github.com/VMG-Emjan/ai-reddit-content-agent/releases/tag/turkce) altında. *(A Turkish-language edition is available under Releases.)*
+**Research gaming subreddits and draft posts, with nothing sent unless you say so.**
 
-A Markdown-defined Claude Code agent that researches Reddit gaming communities and drafts posts, replies and outreach messages. Nothing is published without the user's explicit approval.
+A Markdown-defined Claude Code agent that maps communities, scans trends and drafts posts and replies.<br />
+Every send waits for the exact approval phrase `ONAY: GÖNDER`.
 
-<!-- TODO: add demo GIF here -->
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-agent-d97757?style=flat-square)](agent/AGENT.md)
+[![Playwright MCP](https://img.shields.io/badge/Playwright-MCP-2ead33?style=flat-square)](https://github.com/microsoft/playwright-mcp)
+[![Skills](https://img.shields.io/badge/skills-6-4493f8?style=flat-square)](agent/skills/)
+[![Approval gate](https://img.shields.io/badge/sends-approval%20only-f4c430?style=flat-square)](docs/safety.md)
 
-## Overview
+<sub>**English** · [Türkçe sürüm (Releases)](https://github.com/VMG-Emjan/ai-reddit-content-agent/releases/tag/turkce)</sub>
 
-This repo contains no application code. The agent is a set of Markdown files (mission, rules and six skill playbooks) that Claude Code reads and follows. It reads subreddits through a browser session the user has already logged into, via Playwright MCP. It records each community's rules and tone, then writes drafts. A post, comment or message is sent only after the user replies with the exact approval phrase `ONAY: GÖNDER` ("APPROVE: SEND").
+<a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="docs/safety.md"><img alt="Safety and rules" src="https://img.shields.io/badge/Safety%20and%20rules-24292f?style=for-the-badge" height="40"></a> <a href="docs/architecture.md"><img alt="How it works" src="https://img.shields.io/badge/How%20it%20works-24292f?style=for-the-badge" height="40"></a>
 
-Usage guide: [KULLANIM.md](KULLANIM.md)
+<br />
 
-## Features
+<img src="docs/assets/hero.svg" alt="Strategy, community research, trend scan, draft, approval gate." width="1000" />
 
-- Maps the subreddits relevant to a game and records each one's rules, post formats, banned content, self-promotion tolerance and tone
-- Scans hot, top and rising threads for themes, jargon and sensitive topics, and links every trend to its source post
-- Writes a separate draft for each subreddit; the same text is never posted to two subreddits
-- Drafts outreach messages that state their purpose, say replying is voluntary and keep pressure low
-- Rehearses a thread offline as a local HTML mock-up before anything goes live
-- Saves only patterns confirmed by several data points to the agent's memory
+<sub>Research first, one draft per subreddit, and a hard stop before anything is posted.</sub>
 
-## How it works
+<img src="docs/assets/readme/screen-approval-gate.jpg" alt="agent/RULES.md rendered by GitHub, showing the absolute approval gate." width="1000" />
 
-```
-knowledge/STRATEGY.md + AUDIENCE.md + MEMORY.md
-                │
-COMMUNITY_RESEARCH ──► TREND_SCAN ──► CONTENT_DRAFT / OUTREACH_DRAFT
-                                              │
-                              (optional) SIM_TEST: local HTML rehearsal
-                                              │
-              Approval proposal: target · context · risk check · draft · expected impact
-                                              │
-                 "ONAY: GÖNDER" → send via browser   |   no approval → draft only
-                                              │
-                                   SELF_IMPROVEMENT ──► MEMORY.md
-```
+<sub>The agent's top rule as written in `agent/RULES.md`, rendered with GitHub's Markdown API. The repo has no runnable code, so the rule file itself is shown.</sub>
+
+</div>
+
+## What the Reddit Content Agent does
+
+Posting in gaming communities goes wrong when a brand ignores a subreddit's rules or tone. This agent is a set
+of Markdown files (mission, rules and six skill playbooks) that Claude Code follows. It reads subreddits through
+a browser you have logged into yourself, records each community's rules and tone, then writes drafts.
 
 | Skill | What it does |
 |---|---|
-| `COMMUNITY_RESEARCH` | Maps the main, genre, competitor and general gaming subreddits for a game. Reads each one's rules, wiki and sidebar, then ranks the subreddits by fit. |
-| `TREND_SCAN` | Reads hot, top and rising posts. Pulls out recurring topics, in-jokes, sensitive topics and content opportunities. |
-| `CONTENT_DRAFT` | Writes a post for one subreddit (no clickbait, correct flair and format), runs a risk check and presents it for approval. |
-| `OUTREACH_DRAFT` | Drafts comments, replies and DMs to players, modders and creators. |
-| `SELF_IMPROVEMENT` | Reviews how approved content performed and studies high-engagement posts. Writes only validated patterns to `MEMORY.md`. |
-| `SIM_TEST` | Builds a single-file HTML mock-up of a thread with a red SIMULATION banner and clearly labelled sample comments, serves it on localhost and takes a screenshot. |
+| `COMMUNITY_RESEARCH` | Maps relevant subreddits, reads rules, wiki and sidebar, ranks by fit |
+| `TREND_SCAN` | Hot, top and rising posts: topics, in-jokes, sensitive subjects |
+| `CONTENT_DRAFT` | One post per subreddit, risk check, approval proposal |
+| `OUTREACH_DRAFT` | Comments, replies and DMs with low pressure |
+| `SELF_IMPROVEMENT` | Writes only validated patterns to `MEMORY.md` |
+| `SIM_TEST` | Local HTML rehearsal of a thread before going live |
 
-Each skill writes date-prefixed reports to `outputs/`, for example `YYYY-MM-DD_reddit-gaming-agent_draft_<sub>.md`.
+## Get started
 
-## Safety and rules
-
-These rules come from [`agent/RULES.md`](agent/RULES.md) and [`agent/AGENT.md`](agent/AGENT.md):
-
-- **Approval gate:** no post, comment, reply, DM, chat message or modmail is sent without explicit approval. Every proposal is marked *awaiting user approval*. If the user asks for changes, the agent revises the draft and submits it again.
-- If there is a risk of a ban, spam or a rule violation, the agent does not send. It warns the user and hands the decision back.
-- Browsing is slow and human-paced, with pauses between actions. The agent never tries to get around bans or rate limits, and never creates fake accounts, astroturfs or generates artificial hype.
-- The agent discloses when it is acting for a brand or a game. It writes no hidden ads.
-- The user logs in to Reddit manually. The agent never logs or displays passwords, tokens or session cookies.
-- It does not keep deleted content or collect Reddit content as a training dataset.
-- It does not message a user again after no reply unless the user approves.
-
-Target KPIs are defined in `AGENT.md` and have not been measured: 0 unapproved sends, rules documented for every target subreddit before posting, at least 70% of first drafts approved, and at most 5% of posts removed or net-downvoted.
-
-## Tech stack
-
-Claude Code, Playwright MCP (`browser_navigate`, `browser_snapshot` and `browser_evaluate` for reading; `browser_type` and `browser_click` only after approval), Python 3 `http.server` for SIM_TEST, and Markdown. The Reddit Data API is optional and not currently used.
-
-## Getting started
-
-1. Install [Claude Code](https://claude.com/claude-code) and add Playwright MCP:
-   ```bash
-   claude mcp add playwright -- npx @playwright/mcp@latest
-   ```
-2. Install Python 3 (only SIM_TEST needs it).
-3. Log in to Reddit by hand in the browser that Playwright uses.
-4. Fill in `knowledge/STRATEGY.md` (target games, priority, tone) and `knowledge/AUDIENCE.md`. If STRATEGY is empty, the agent starts with COMMUNITY_RESEARCH.
-5. Open the repo in Claude Code and give the agent a task:
-   ```
-   Read agent/AGENT.md and agent/RULES.md, then research the subreddits for <game>.
-   ```
-   A typical first session runs COMMUNITY_RESEARCH, then TREND_SCAN, then CONTENT_DRAFT, which stops and waits for approval. Ask it to "simulate first" to run SIM_TEST before anything goes live.
-
-Playwright MCP blocks `file://` URLs, so SIM_TEST serves its mock-up with `python -m http.server 8731` and opens it at `http://localhost:8731/`.
-
-## Project structure
-
-```
-agent/
-├── AGENT.md         mission, KPI targets, input/output contracts
-├── RULES.md         approval gate, boundaries, technical method
-├── skills/          six skill playbooks
-└── scripts/         empty placeholder
-knowledge/
-├── STRATEGY.md      template: target games, priority, tone
-└── AUDIENCE.md      template: community, jargon, sensitivities
-KULLANIM.md          usage guide
+```bash
+claude mcp add playwright -- npx @playwright/mcp@latest
 ```
 
-## Status and limitations
+Log in to Reddit by hand in Playwright's browser, fill in `knowledge/STRATEGY.md` and `knowledge/AUDIENCE.md`,
+then ask Claude Code: `Read agent/AGENT.md and agent/RULES.md, then research the subreddits for <game>.`
+More in [setup and reference](docs/reference.md#getting-started) and [KULLANIM.md](KULLANIM.md).
 
-- The agent is made of prompts only. Its behaviour depends on Claude Code following the Markdown instructions; no code enforces the rules and there are no automated tests.
-- The docs mention files that are not in this repo: `agent/HEARTBEAT.md` (the run cycle), `MEMORY.md`, `journal/`, `data/imports/` and a sample simulation output. They are created at runtime or need to be added; `outputs/` and `data/` are gitignored.
+## Showcases
+
+### Every send waits behind the approval gate
+
+<img src="docs/assets/readme/gate.svg" alt="Approval proposal with target, context, risk check, draft and expected impact; sent only on ONAY: GÖNDER." width="800" />
+
+<img src="docs/assets/readme/screen-approval-gate.jpg" alt="The approval gate and boundaries in agent/RULES.md." width="800" />
+
+<sub>`agent/RULES.md` rendered with GitHub's Markdown API (first screen).</sub>
+
+### Rehearse a thread before it goes live
+
+<img src="docs/assets/readme/simtest.svg" alt="SIM_TEST builds a local HTML mock-up with a SIMULATION banner and serves it on localhost." width="800" />
+
+<img src="docs/assets/readme/screen-sim-test.jpg" alt="agent/skills/SIM_TEST.md rendered by GitHub." width="800" />
+
+<sub>The SIM_TEST playbook, `agent/skills/SIM_TEST.md`, rendered with GitHub's Markdown API (first screen).</sub>
+
+## How it works
+
+Strategy and audience notes feed community research, then trend scans, then drafts. A draft becomes an approval
+proposal; only `ONAY: GÖNDER` sends it through the browser. [Flow and skill table →](docs/architecture.md)
+
+## Quality
+
+- Prompts only: no code enforces the rules and there are no automated tests.
+- KPI targets in `AGENT.md` (0 unapproved sends, ≥70% first drafts approved) have not been measured.
+
+## Known limitations
+
+- Behaviour depends on Claude Code following the Markdown instructions.
+- Some referenced files (`HEARTBEAT.md`, `MEMORY.md`, `journal/`) are created at runtime and not in the repo.
 - Browser automation depends on Reddit's current web interface.
-- The agent and skill files are written in English. The approval phrase (`ONAY: GÖNDER`), the status line (`Bekliyor: kullanıcı onayı`), the SIM_TEST trigger words and a few `MEMORY.md` section names stay in Turkish so existing workflows keep matching.
-- To run it inside a multi-agent workspace, copy `agent/` to `agents/reddit-gaming-agent/` and add it to `AGENT_REGISTRY.md`.
+
+More in [status and limitations](docs/limitations.md).
+
+## Documentation
+
+| Page | Contents |
+|---|---|
+| [Overview and features](docs/overview.md) | What the agent is and its features |
+| [How it works](docs/architecture.md) | Flow and the six skills |
+| [Safety and rules](docs/safety.md) | Approval gate and boundaries |
+| [Setup and reference](docs/reference.md) | Tech stack, getting started, project structure |
+| [Status and limitations](docs/limitations.md) | What is missing and why |
+| [KULLANIM.md](KULLANIM.md) | Usage guide |
