@@ -86,7 +86,7 @@ proposal; only `ONAY: GÖNDER` sends it through the browser. [Flow and skill tab
 ## Known limitations
 
 - Behaviour depends on Claude Code following the Markdown instructions.
-- Some referenced files (`HEARTBEAT.md`, `MEMORY.md`, `journal/`) are created at runtime and not in the repo.
+- `agent/MEMORY.md` is an empty example template; `data/imports/` and `outputs/` are created at runtime and not in the repo.
 - Browser automation depends on Reddit's current web interface.
 
 More in [status and limitations](docs/limitations.md).
